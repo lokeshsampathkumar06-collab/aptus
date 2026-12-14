@@ -1,0 +1,78 @@
+/* Tokens, reset and shared UI (buttons, links, grids, cards, section headings) */
+/* Palette extracted from aptusdatalabs.com: primary #0062a5, secondary #8cc63e, navy #0b2347 / #142633. No gradients. */
+:root{
+  --bg:#ffffff; --surface:#f6f8fb; --line:#e2e8f0; --line-2:#cbd5e1;
+  --text:#0b172a; --muted:#475569; --dim:#64748b;
+  --blue:#0062a5; --blue-hover:#1478c9; --blue-text:#0062a5; --navy:#0b2347;
+  --green:#8cc63e;
+  --head:'Urbanist',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,3vw,44px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+
+a{color:inherit;text-decoration:none}
+
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+
+.wrap{padding-inline:var(--pad);max-width:1440px;margin:auto}
+
+/* buttons — blue CTA, flat */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font:500 14px var(--body);background:var(--blue);color:#fff;border:1px solid var(--blue);transition:background .2s,border-color .2s}
+
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+
+.btn.ghost{background:transparent;border-color:var(--line-2);color:var(--text)}
+
+.btn.ghost:hover{border-color:var(--muted);background:transparent}
+
+.btn.sm{height:38px;padding:0 16px;border-radius:7px}
+
+.link{display:inline-flex;gap:6px;align-items:center;font:500 14px var(--body);color:var(--blue-text);transition:gap .2s}
+
+.link:hover{gap:10px}
+
+/* sections */
+section.s{padding:120px 0;border-bottom:1px solid var(--line)}
+
+.eyebrow{font:500 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-text);margin-bottom:16px}
+
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+
+.s-head h2{font-size:clamp(30px,3.4vw,46px);max-width:640px}
+
+.s-head p{color:var(--muted);max-width:420px;font-size:15px}
+
+.grid{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
+
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.g3{grid-template-columns:repeat(3,1fr)}
+
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:14px;transition:background .2s}
+
+a.card:hover{background:var(--surface)}
+
+.card .n{font:500 12px var(--body);color:var(--dim)}
+
+.card h3{font-size:22px}
+
+.card p{color:var(--muted);font-size:14px;flex:1}
+
+.card .link{margin-top:10px}
+
+@media(max-width:1100px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.ins-grid,.res-wrap{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+  .g4,.g2{grid-template-columns:1fr}
+  section.s{padding:80px 0}
+}

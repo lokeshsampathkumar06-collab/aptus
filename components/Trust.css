@@ -1,0 +1,7 @@
+/* Trust section styles */
+/* trust bar */
+.trust{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:36px 0;flex-wrap:wrap}
+
+.trust small{font:500 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+.trust ul{display:flex;gap:44px;list-style:none;flex-wrap:wrap;font:400 17px var(--head);color:var(--muted)}

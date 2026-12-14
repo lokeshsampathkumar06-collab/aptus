@@ -1,0 +1,77 @@
+/* Results section styles */
+/* results — ScrollReelTestimonials */
+.sr-box{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 2px 0 #fff;outline:none}
+
+@media(min-width:761px){
+  .sr-box{min-height:360px;flex-direction:row}
+}
+
+.sr-box:focus-visible{box-shadow:0 0 0 2px var(--blue)}
+
+.sr-reel{position:relative;height:224px;width:100%;flex-shrink:0;align-self:stretch;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+@media(min-width:761px){
+  .sr-reel{height:auto;width:400px}
+}
+
+.sr-cols{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.sr-col{display:flex;flex-shrink:0;flex-direction:column;gap:8px;will-change:transform}
+
+.sr-cell{width:121.33px;height:121.33px;flex-shrink:0;border-radius:12px;border:1px solid var(--line);background:linear-gradient(to bottom,#f1f5f9,#fff);filter:blur(1px);box-shadow:0 1px 2px rgba(0,0,0,.05),inset 0 2px 0 #fff}
+
+.sr-feat{position:relative;width:121.33px;height:121.33px;flex-shrink:0;overflow:hidden;border-radius:12px;background:#e2e8f0;box-shadow:0 1px .7px -.5px rgba(0,0,0,.18),0 4px 3px -1.7px rgba(0,0,0,.17),0 11.7px 8.2px -2.8px rgba(0,0,0,.15),0 33px 23px -3.9px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.5)}
+
+.sr-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+.sr-desat{position:absolute;inset:0;z-index:2;background:#fff;mix-blend-mode:saturation;pointer-events:none}
+
+.sr-sheen{position:absolute;inset:0;z-index:3;filter:blur(6px);mix-blend-mode:overlay;pointer-events:none;background:linear-gradient(221deg,rgba(0,98,165,0) 32%,rgb(0,98,165) 41%,rgb(140,198,62) 48%,rgba(90,174,232,.57) 55%,rgba(90,174,232,0) 65%)}
+
+.sr-content{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:space-between;align-self:stretch;padding:28px 24px}
+
+@media(min-width:761px){
+  .sr-content{padding:40px 44px}
+}
+
+.sr-qwrap{display:flex;flex-direction:column;gap:10px}
+
+.sr-qicon{width:44px;height:44px;color:var(--dim);opacity:.35;display:block}
+
+.sr-stage{position:relative;width:100%;max-width:540px;overflow:hidden}
+
+.sr-ghost{visibility:hidden;display:flex;min-height:140px;flex-direction:column;gap:18px}
+
+.sr-live{position:absolute;inset:0 0 auto 0;display:flex;flex-direction:column;gap:18px;will-change:transform,opacity}
+
+.sr-quote{margin:0;font:500 clamp(18px,2vw,23px)/1.35 var(--head);letter-spacing:-.02em;color:var(--text)}
+
+.sr-author{margin:0;font:500 14px/1.4 var(--body);color:var(--muted)}
+
+.sr-word{display:inline-block;white-space:nowrap}
+
+.sr-char{display:inline-block;opacity:0;transform:translateY(10px);animation:sr-rise .38s cubic-bezier(.22,1,.36,1) forwards}
+
+.sr-exit{animation:sr-exit .24s cubic-bezier(.4,0,1,1) forwards}
+
+.sr-exit .sr-char{animation:none!important;opacity:1;transform:none}
+
+@keyframes sr-rise{to{opacity:1;transform:translateY(0)}}
+
+@keyframes sr-exit{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-12px)}}
+
+.sr-ctrl{display:flex;align-items:center;gap:8px;margin-top:24px}
+
+.sr-btn{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--text);cursor:pointer;padding:0;transition:transform .2s,border-color .2s,opacity .2s}
+
+.sr-btn:hover:not(:disabled){transform:scale(1.08);border-color:var(--blue)}
+
+.sr-btn:active:not(:disabled){transform:scale(.94)}
+
+.sr-btn:disabled{opacity:.38;cursor:default}
+
+.sr-btn svg{width:12px;height:12px}
+
+@media(max-width:1100px){
+  .res-kpis{grid-template-columns:1fr}
+}

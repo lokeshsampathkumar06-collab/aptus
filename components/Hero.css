@@ -1,0 +1,118 @@
+/* Hero section styles */
+/* hero */
+.hero{position:relative;padding:96px 0 0}
+
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:84px;position:relative}
+
+.hero h1{font-size:clamp(40px,4.6vw,64px);font-weight:300;max-width:760px}
+
+.hero p.sub{margin:22px 0 32px;color:var(--muted);font-size:15px;max-width:480px}
+
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.stats{display:flex;gap:56px;padding-bottom:6px}
+
+.stats b{display:block;font:400 32px/1 var(--head);letter-spacing:-.02em}
+
+.stats span{display:block;margin-top:8px;font-size:12px;color:var(--muted);max-width:110px;line-height:1.4}
+
+/* hero strip */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.cell{border-right:1px solid var(--line);padding:18px 0 8px;text-align:center;position:relative;transition:background .25s ease}
+
+.cell:first-child{border-left:1px solid var(--line)}
+
+.cell:hover{background:rgba(0,98,165,.035)}
+
+.pill{display:inline-block;font:500 12px var(--body);color:var(--muted);letter-spacing:.02em;transition:color .25s ease}
+
+.cell:hover .pill{color:var(--text)}
+
+.cell svg{display:block;width:100%;max-width:250px;margin:10px auto 0;height:auto;overflow:visible}
+
+/* Six five-second slots. Each illustration settles before the next one starts. */
+.cell{--start:0s}
+
+.c-build{--start:5s}
+
+.c-orch{--start:10s}
+
+.c-govern{--start:15s}
+
+.c-deploy{--start:20s}
+
+.c-scale{--start:25s}
+
+.cell :is(.pill,.flow,.pkt,.iso-bob,.agent-orbit,.sat-w1,.sat-w2,.sat-w3,.sat-w4,.build-1,.build-2,.build-3,.shackle,.lock-check,.deploy-arrow,.deploy-ring,.deploy-ring2,.scale-1,.scale-2,.scale-3,.scale-4,.trend-line){
+  transform-box:fill-box;transform-origin:center;
+  animation:hero-lift 30s ease-in-out calc(var(--start) + var(--lag,0s)) infinite backwards;
+}
+
+.cell .pill{animation-name:hero-label;animation-timing-function:steps(1,end);animation-fill-mode:none}
+
+.cell .flow{animation-name:hero-flow}
+
+.cell .pkt{animation-name:hero-packet}
+
+.cell .agent-orbit{animation-name:hero-orbit}
+
+.cell .sat-w2,.cell .scale-2{--lag:.25s}
+
+.cell .sat-w3,.cell .scale-3{--lag:.5s}
+
+.cell .sat-w4,.cell .scale-4{--lag:.75s}
+
+.cell .build-1{--lift:-2px}
+
+.cell .build-2{--lift:-9px}
+
+.cell .build-3,.cell .deploy-arrow{--lift:-18px}
+
+.cell .shackle{animation-name:hero-lock}
+
+.cell .lock-check{animation-name:hero-check}
+
+.cell .deploy-ring,.cell .deploy-ring2{animation-name:hero-ring}
+
+.cell .deploy-ring2{--lag:.55s}
+
+.cell .trend-line{stroke-dasharray:120;animation-name:hero-trend}
+
+@keyframes hero-label{0%{color:var(--blue)}16.666667%,100%{color:var(--muted)}}
+
+@keyframes hero-lift{0%,14%,100%{transform:translateY(0)}7%{transform:translateY(var(--lift,-8px))}}
+
+@keyframes hero-flow{0%{stroke-dashoffset:0}15%,100%{stroke-dashoffset:-24}}
+
+@keyframes hero-packet{0%{transform:translate(0,0);opacity:0}3%,10%{opacity:1}14%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+@keyframes hero-orbit{0%,15%,100%{transform:scale(1);opacity:.45}7%{transform:scale(1.12);opacity:1}}
+
+@keyframes hero-lock{0%,15%,100%{transform:scaleY(1)}6%,10%{transform:scaleY(.87)}}
+
+.cell .shackle{transform-origin:center bottom}
+
+@keyframes hero-check{0%,15%,100%{opacity:0}6%,11%{opacity:1}}
+
+@keyframes hero-ring{0%,14%,100%{transform:scale(.85);opacity:0}4%{opacity:.8}13%{transform:scale(1.32);opacity:0}}
+
+@keyframes hero-trend{0%,16%,100%{stroke-dashoffset:120}7%,11%{stroke-dashoffset:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .strip .cell *{animation:none}
+  .cell :is(.pkt,.deploy-ring,.deploy-ring2){opacity:0}
+}
+
+.strip-pad{height:72px;border-bottom:1px solid var(--line)}
+
+@media(max-width:1100px){
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .cell{border-bottom:1px solid var(--line)}
+  .hero-top{flex-direction:column;align-items:flex-start}
+}
+
+@media(max-width:760px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .stats{gap:32px;flex-wrap:wrap}
+}

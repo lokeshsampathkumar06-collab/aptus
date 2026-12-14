@@ -1,0 +1,20 @@
+/* Cta section styles */
+/* cta band */
+.band{background:var(--blue);color:#fff}
+
+.band .wrap{display:grid;grid-template-columns:1fr 18%;align-items:center;column-gap:5%;padding:clamp(36px,3vw,46px) min(6.8vw,100px)}
+
+.band h2{font-size:clamp(34px,3.85vw,56px);text-wrap:balance}
+
+.band .btn{justify-self:start;background:#fff;color:var(--blue);border:0;border-radius:2px;height:52px;padding:0 35px;font:500 18px var(--head);transition:none}
+
+.band .btn:hover{background:var(--green);color:var(--navy)}
+
+.band-art{grid-area:1/2/3/3;width:100%;display:block;transform:translateX(-22%)}
+
+@media(max-width:760px){
+  .band .wrap{grid-template-columns:1fr 24%;row-gap:28px;padding:40px var(--pad)}
+  .band h2{grid-column:1/-1}
+  .band-art{grid-area:2/2;transform:none;max-width:106px;justify-self:end}
+  .band .btn{height:48px;padding:0 22px;font-size:16px}
+}
